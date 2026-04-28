@@ -204,7 +204,7 @@
     #define _OSTIMER_TMRCAP         TMR3         ///< Timer period counter register
 
 #else
-    #error Timer not available for RTOS task scheduling
+    #error-message: selected timer instance not available for RTOS task scheduling
 #endif
     
 #define _OSTICK_MILLISECOND    (int)(1.0 / RTOS_6G2_EXECUTION_PERIOD)
