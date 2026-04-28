@@ -1,0 +1,157 @@
+{
+  "name": "p33a_rtos_r6g2",
+  "label": "dsPIC33A RTOS R6G2",
+  "version": "1.0.0",
+  "family": "dsPIC33A",
+  "subfamilies": [ "dsPIC33AK", "dsPIC33AM" ],
+  "description": "Real-time operating system for dsPIC33A Digital Signal Controllers. Provides task management, boot sequence initialization, exception handling, and system clock configuration.",
+  "author": "M91406",
+  "copyright": "Microchip Technology Inc.",
+  "license": "Microchip proprietary (use exclusively with Microchip products)",
+  "root-directory": "p33a_rtos_r6g2/os",
+  "include-paths": [ "." ],
+  "repository": "https://github.com/areiter128/p33a-rtos-r6g2",
+  "repository-ignore": [
+    "mchp-private/",
+    "_dox/",
+    "images/",
+    ".gitignore",
+    "README.md"
+  ],
+  "compiler-requirements": {
+    "toolchain": "XC-DSC",
+    "minimum-version": "3.30"
+  },
+  "files": [
+    { "path": "rtos.c" },
+    { "path": "IRtos6G2.h" },
+    { "path": "IAppTask.h" },
+    { "path": "IExceptions.h" },
+
+    { "path": "boot/rtos_boot.h" },
+    { "path": "boot/rtos_dma.c" },
+    { "path": "boot/rtos_dma.h" },
+    { "path": "boot/rtos_dsp.c" },
+    { "path": "boot/rtos_dsp.h" },
+    { "path": "boot/rtos_fosc.c" },
+    { "path": "boot/rtos_fosc.h" },
+    { "path": "boot/rtos_gpio.c" },
+    { "path": "boot/rtos_gpio.h" },
+    { "path": "boot/rtos_pmd.c" },
+    { "path": "boot/rtos_pmd.h" },
+    { "path": "boot/rtos_timer.c" },
+    { "path": "boot/rtos_timer.h" },
+
+    { "path": "core/apptask.h" },
+    { "path": "core/execute.c" },
+    { "path": "core/execute.h" },
+    { "path": "core/inlines.h" },
+    { "path": "core/interrupts.c" },
+    { "path": "core/interrupts.h" },
+    { "path": "core/system_clocks.c" },
+    { "path": "core/system_clocks.h" },
+    { "path": "core/taskerrors.c" },
+    { "path": "core/taskerrors.h" },
+    { "path": "core/taskmgr.h" },
+    { "path": "core/traps.c" },
+    { "path": "core/traps.h" },
+
+    { "path": "exceptions/exceptions.c" },
+    { "path": "exceptions/exceptions.h" }
+  ],
+  "config-files": [
+    {
+      "name": "os_config",
+      "label": "RTOS Configuration Header",
+      "description": "User-configurable RTOS parameters. This file is generated from a template with the values specified below.",
+      "template": "config/os.h.tpl",
+      "default-output-path": "os.h",
+      "parameters": [
+        {
+          "name": "RTOS_6G2_EXECUTION_TIMER",
+          "label": "Execution Timer Instance",
+          "description": "Timer peripheral instance used for the main RTOS task scheduler (1, 2, or 3).",
+          "type": "integer",
+          "c-type": "",
+          "default": "1",
+          "min": "1",
+          "max": "3"
+        },
+        {
+          "name": "_OSTIMER_ALTWREG_ENABLE",
+          "label": "Alternate Working Register",
+          "description": "If true, selects a free alternate working register set for fast context switching.",
+          "type": "boolean",
+          "c-type": "",
+          "default": "true"
+        },
+        {
+          "name": "_OSTIMER_PRIORITY",
+          "label": "Timer Interrupt Priority",
+          "description": "Interrupt priority of the RTOS execution timer (1-7, higher = more urgent).",
+          "type": "integer",
+          "c-type": "",
+          "default": "4",
+          "min": "1",
+          "max": "7"
+        },
+        {
+          "name": "RTOS_6G2_EXECUTION_PERIOD",
+          "label": "Execution Period [sec]",
+          "description": "Main state machine function call period in seconds (e.g. 100.0e-6 = 100 us).",
+          "type": "float",
+          "c-type": "float",
+          "default": "100.0e-6"
+        },
+        {
+          "name": "RTOS_6G2_EXEC_PER_TIMEOUT",
+          "label": "HPQ Timeout Threshold",
+          "description": "Timeout detection counter threshold for the high-priority queue.",
+          "type": "integer",
+          "c-type": "uint32_t",
+          "default": "100000"
+        },
+        {
+          "name": "RTOS_6G2_EXEC_LPQ_TIMEOUT",
+          "label": "LPQ Timeout Threshold",
+          "description": "Timeout detection counter threshold for the low-priority queue.",
+          "type": "integer",
+          "c-type": "uint32_t",
+          "default": "100000"
+        },
+        {
+          "name": "RTOS_6G2_QUEUE_EXCEPTION_ENABLE",
+          "label": "Queue Exception Events",
+          "description": "Enables task queue exception events on task execution time quota violations.",
+          "type": "boolean",
+          "c-type": "",
+          "default": "true"
+        },
+        {
+          "name": "RTOS_6G2_CAPTURE_STATISTICS",
+          "label": "Task Statistics",
+          "description": "Enables task execution time statistics tracking (last, max, average in CPU cycles).",
+          "type": "boolean",
+          "c-type": "",
+          "default": "false"
+        },
+        {
+          "name": "RTOS_6G2_CAPTURE_CPU_LOAD",
+          "label": "CPU Load Tracking",
+          "description": "Enables CPU load measurement (fractional value 0.0 - 1.0 reflecting 0% - 100%).",
+          "type": "boolean",
+          "c-type": "",
+          "default": "false"
+        },
+        {
+          "name": "RTOS_6G2_CAPTURE_PROFILE",
+          "label": "Task Profiling",
+          "description": "Enables runtime task profiling data logging (debug mode only).",
+          "type": "boolean",
+          "c-type": "",
+          "default": "false"
+        }
+      ]
+    }
+  ]
+}
