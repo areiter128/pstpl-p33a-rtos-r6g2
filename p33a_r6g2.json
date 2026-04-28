@@ -10,9 +10,11 @@
   "license": "Microchip proprietary (use exclusively with Microchip products)",
   "root-directory": "p33a_rtos_r6g2/os",
   "include-paths": [ "." ],
-  "repository": "https://github.com/areiter128/p33a-rtos-r6g2",
+  "repository": "https://github.com/areiter128/pstpl-p33a-rtos-r6g2",
   "repository-ignore": [
+    "mchp_private/",
     "mchp-private/",
+    ".dox/",
     "_dox/",
     "images/",
     ".gitignore",
