@@ -3,7 +3,7 @@
   "name": "p33a_rtos_r6g2",
   "category": "rtos",
   "label": "dsPIC33A RTOS R6G2",
-  "version": "1.0.0",
+  "version": "2.0.80",
   "min-app-version": "2.0.0",
   "family": "dsPIC33A",
   "subfamilies": [ "dsPIC33AK", "dsPIC33AH" ],

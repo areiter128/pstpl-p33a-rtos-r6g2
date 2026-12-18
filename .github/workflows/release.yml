@@ -1,10 +1,10 @@
-# Releases a PowerSmart component package when a version tag (vMAJOR.MINOR.PATCH) is pushed.
+# Releases a PowerSmart component package when a version tag (MAJOR.MINOR.PATCH, optionally with leading 'v') is pushed.
 # The version must match 'version' in package.json. See https://github.com/areiter128/powersmart-index
 name: Release
 
 on:
   push:
-    tags: [ 'v*.*.*' ]
+    tags: [ '[0-9]+.[0-9]+.[0-9]+*', 'v[0-9]+.[0-9]+.[0-9]+*' ]
 
 permissions:
   contents: write
