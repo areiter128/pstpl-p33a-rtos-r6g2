@@ -1,9 +1,12 @@
 {
+  "package-schema": 1,
   "name": "p33a_rtos_r6g2",
+  "category": "rtos",
   "label": "dsPIC33A RTOS R6G2",
   "version": "1.0.0",
+  "min-app-version": "2.0.0",
   "family": "dsPIC33A",
-  "subfamilies": [ "dsPIC33AK", "dsPIC33AM" ],
+  "subfamilies": [ "dsPIC33AK", "dsPIC33AH" ],
   "description": "Real-time operating system for dsPIC33A Digital Signal Controllers. Provides task management, boot sequence initialization, exception handling, and system clock configuration.",
   "author": "M91406",
   "copyright": "Microchip Technology Inc.",
@@ -11,25 +14,12 @@
   "root-directory": "p33a_rtos_r6g2/os",
   "include-paths": [ "." ],
   "repository": "https://github.com/areiter128/pstpl-p33a-rtos-r6g2",
-  "repository-ignore": [
-    "mchp_private/",
-    "mchp-private/",
-    ".dox/",
-    "_dox/",
-    "images/",
-    ".gitignore",
-    "README.md"
-  ],
-  "compiler-requirements": {
-    "toolchain": "XC-DSC",
-    "minimum-version": "3.30"
-  },
+  "compiler-requirements": { "toolchain": "XC-DSC", "minimum-version": "3.30" },
   "files": [
     { "path": "rtos.c" },
     { "path": "IRtos6G2.h" },
     { "path": "IAppTask.h" },
     { "path": "IExceptions.h" },
-
     { "path": "boot/rtos_boot.h" },
     { "path": "boot/rtos_dma.c" },
     { "path": "boot/rtos_dma.h" },
@@ -43,7 +33,6 @@
     { "path": "boot/rtos_pmd.h" },
     { "path": "boot/rtos_timer.c" },
     { "path": "boot/rtos_timer.h" },
-
     { "path": "core/apptask.h" },
     { "path": "core/execute.c" },
     { "path": "core/execute.h" },
@@ -57,16 +46,15 @@
     { "path": "core/taskmgr.h" },
     { "path": "core/traps.c" },
     { "path": "core/traps.h" },
-
     { "path": "exceptions/exceptions.c" },
     { "path": "exceptions/exceptions.h" }
   ],
   "config-files": [
     {
       "name": "os_config",
-      "label": "RTOS Configuration Header",
+      "label": "RTOS Configuration Header for dsPIC33A",
       "description": "User-configurable RTOS parameters. This file is generated from a template with the values specified below.",
-      "template": "config/os.h.tpl",
+      "template": "p33a_rtos_r6g2/config/os.h.tpl",
       "default-output-path": "os.h",
       "parameters": [
         {
