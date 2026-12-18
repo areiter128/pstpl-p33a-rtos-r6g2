@@ -16,9 +16,9 @@ This PowerSmart&trade; Firmware Framework template project serves as template fo
 
 This firmware framework component supports devices of product families dsPIC33CK and dsPIC33CH. It requires the following PowerSmart&trade; components:
 
-- dsPIC33C Peripheral Register Abstraction Layer Library (PRAL)
+- dsPIC33C Target Device Abstraction Layer Library (TDAL)
 
-RTOS 6G2 depends on the presence of a generic Device Interface Layer (DIL) Library, allowing dynamic access to all Special Function Registers of the selected target device. This Device Interface Abstraction Layer is provided by the **PowerSmart&trade; dsPIC33C Peripheral Register Abstraction Layer Library**. This interface is used to seamlessly map all resources required by RTOS 6G2 across all dsPIC33 device families without further configuration by the end-user.
+RTOS 6G2 depends on the presence of a generic Device Interface Layer (DIL) Library, allowing dynamic access to all Special Function Registers of the selected target device. This Device Interface Abstraction Layer is provided by the **PowerSmart&trade; dsPIC33C Target Device Abstraction Layer Library**. This interface is used to seamlessly map all resources required by RTOS 6G2 across all dsPIC33 device families without further configuration by the end-user.
 
 If chip resources are configured elsewhere (e.g. using other code generating tools, such as MPLAB&reg; Code Configurator) the provided rtos_Boot() routine can be skipped.
 
@@ -28,7 +28,7 @@ If chip resources are configured elsewhere (e.g. using other code generating too
 
 ### Important Notes
 
-- The Device Interface Layer (DIL) provided by the **PRAL Library** is always required to access registers of the **Timer1** peripheral and must be included in the project.
+- The Device Interface Layer (DIL) provided by the **TDAL Library** is always required to access registers of the **Timer1** peripheral and must be included in the project.
 
 ## Quick Start Guide
 
@@ -93,7 +93,7 @@ To prevent conflicts with include file paths, it is recommended to add the follo
 
 - **sources:** common source files directory
 - **sources/common:** common project files shared across firmware components
-- **sources/common/p33c_pral:** device abstraction layer libraries
+- **sources/common/p33c_tdal:** device abstraction layer libraries
 - **sources/config:** project-specific firmware configuration
 
 The following image shows the common include directory list of the X IDE project:
