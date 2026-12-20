@@ -153,7 +153,7 @@ The LED task provides the following functions, which are supposed to be called b
 - **Stop function:** (This task does not provide a Stop function, funciton pointer is initialized with NULL)
 - **appLED_Dispose:** Resetting the configuration of the port pin to become a high-impedance input, clears all internal task data, stops the periodic execution
 
-- **PriorityClass:** APP_CLASS_LOW_PRIORITY puts this task into the low-priority task queue, being executed on CPU priority 0.
+- **PriorityClass:** TASK_PRIORITY_LOW puts this task into the low-priority task queue, being executed on CPU priority 0.
 
 - **Setting.Period:** This task should be executed every 1000 scheduler ticks. At a default execution clock of 10 kHz, this task is called every 100 ms.
 - **SettingsOffset:** The periodic execution starts with the very first scheduler tick (no initial execution delay is invoked)
@@ -174,7 +174,7 @@ volatile IApplicationTask_t appLed =
     .Functions.Stop       = NULL,               ///< (no function available)
     .Functions.Dispose    = &appLED_Dispose,    ///< Pointer to user task INITIALIZATION function
     
-    .PriorityClass        = APP_CLASS_LOW_PRIORITY, ///< Application task lass (high- or low-priority)
+    .PriorityClass        = TASK_PRIORITY_LOW, ///< Application task lass (high- or low-priority)
 
     .Settings.Period      = 1000,               ///< Task execution period in OS task manager call ticks
     .Settings.Offset      = 0,                  ///< Task execution offset in OS task manager call ticks
@@ -199,7 +199,7 @@ volatile uint16_t AppTaskQueue_Size = (sizeof(AppTaskQueue)/sizeof(AppTaskQueue[
 
 ```
 
-When the firmware is programmed and run, RTOS 6G2 will first execute the RTOS Boot routine, initializing all essential chip resources. Then, it will call all registered Initialize functions of all tasks listed in the common scheduler task list, followed by all registered Start functions. Then the scheduler will drop into default operation, splitting up low- and high priority tasks queues. The high-priority task queue will be executed in the timer interrupt service routine, enforcing the execution of all tasks configured as APP_CLASS_HIGH_PRIORITY above all tasks configured as APP_CLASS_LOW_PRIORITY.
+When the firmware is programmed and run, RTOS 6G2 will first execute the RTOS Boot routine, initializing all essential chip resources. Then, it will call all registered Initialize functions of all tasks listed in the common scheduler task list, followed by all registered Start functions. Then the scheduler will drop into default operation, splitting up low- and high priority tasks queues. The high-priority task queue will be executed in the timer interrupt service routine, enforcing the execution of all tasks configured as TASK_PRIORITY_HIGH above all tasks configured as TASK_PRIORITY_LOW.
 
 ### Global Exception Handlers
 

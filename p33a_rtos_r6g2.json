@@ -3,7 +3,7 @@
   "name": "p33a_rtos_r6g2",
   "category": "rtos",
   "label": "dsPIC33A RTOS R6G2",
-  "version": "2.0.81",
+  "version": "2.0.82",
   "description": "Real-time operating system for dsPIC33A Digital Signal Controllers. Provides task management, boot sequence initialization, exception handling, and system clock configuration.",
   "author": "M91406",
   "copyright": "Microchip Technology Inc.",
@@ -71,20 +71,22 @@
           "default": "100.0e-6"
         },
         {
-          "name": "RTOS_6G2_EXEC_PER_TIMEOUT",
-          "label": "HPQ Timeout Threshold",
-          "description": "Timeout detection counter threshold for the high-priority queue.",
-          "type": "integer",
-          "c-type": "uint32_t",
-          "default": "100000"
+          "name": "RTOS_6G2_EXEC_HPQ_TIMEOUT",
+          "label": "HPQ Timeout [sec]",
+          "description": "Timeout detection timer threshold for the high-priority queue in [sec].",
+          "type": "float",
+          "c-type": "float",
+          "default": "500.0e-3",
+          "min": "1.0e-3"
         },
         {
           "name": "RTOS_6G2_EXEC_LPQ_TIMEOUT",
-          "label": "LPQ Timeout Threshold",
-          "description": "Timeout detection counter threshold for the low-priority queue.",
-          "type": "integer",
-          "c-type": "uint32_t",
-          "default": "100000"
+          "label": "LPQ Timeout [sec]",
+          "description": "Timeout detection timer threshold for the low-priority queue in [sec].",
+          "type": "float",
+          "c-type": "float",
+          "default": "5000.0e-3",
+          "min": "1.0e-3"
         },
         {
           "name": "RTOS_6G2_QUEUE_EXCEPTION_ENABLE",
@@ -117,6 +119,16 @@
           "type": "boolean",
           "c-type": "",
           "default": "false"
+        },
+        {
+          "name": "RTOS_6G2_CAPTURE_BUF_SIZE",
+          "label": "Profiling Buffer Size",
+          "description": "Sets the size of the capture event buffer (number of events).",
+          "type": "integer",
+          "c-type": "uint32_t",
+          "default": "256",
+          "min": "1",
+          "max": "4096"
         }
       ]
     }

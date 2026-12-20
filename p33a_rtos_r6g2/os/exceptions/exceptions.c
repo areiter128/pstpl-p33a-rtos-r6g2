@@ -4,7 +4,7 @@
  * @date    June 29, 2023, 10:14 AM
  */
 
-#include "exceptions.h" // include RTOS exception header file
+#include "../IExceptions.h" // include RTOS exception header file
 
 /**********************************************************************************
  * @ingroup os-layer-exc-properties-public-variables

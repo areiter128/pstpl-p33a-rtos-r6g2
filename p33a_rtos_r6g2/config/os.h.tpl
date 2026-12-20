@@ -32,9 +32,6 @@
 
 #include <xc_tdal.h> // include target device abstraction layer
 
-// OPERATING SYSTEM HEADER FILES
-#include "IRtos6G2.h" // include RTOS 6G2 header file
-
 /**************************************************************************************************
  * @ingroup rtos-settings
  * @def     RTOS_6G2_EXECUTION_PERIOD
@@ -53,17 +50,17 @@
 
 /**************************************************************************************************
  * @ingroup rtos-settings
- * @def     RTOS_6G2_EXEC_PER_TIMEOUT
+ * @def     RTOS_6G2_EXEC_HPQ_TIMEOUT
  * @brief   Timeout detection threshold of unresponsive high-priority queue 
  **************************************************************************************************/
-#define RTOS_6G2_EXEC_PER_TIMEOUT       {{RTOS_6G2_EXEC_PER_TIMEOUT}}U   ///< Timeout detection counter threshold of OS-Timer interrupt timeout event
+#define RTOS_6G2_EXEC_HPQ_TIMEOUT       (float){{RTOS_6G2_EXEC_HPQ_TIMEOUT}}    ///< High-priority queue timeout threshold in [sec]
 
 /**************************************************************************************************
  * @ingroup rtos-settings
  * @def     RTOS_6G2_EXEC_LPQ_TIMEOUT
  * @brief   Timeout detection threshold of unresponsive low-priority queue 
  **************************************************************************************************/
-#define RTOS_6G2_EXEC_LPQ_TIMEOUT       {{RTOS_6G2_EXEC_LPQ_TIMEOUT}}U   ///< Timeout detection counter threshold of low-priority queue timeout event
+#define RTOS_6G2_EXEC_LPQ_TIMEOUT       (float){{RTOS_6G2_EXEC_LPQ_TIMEOUT}}    ///< Low-priority queue timeout threshold in [sec]
 
 // RTOS execution options
 
@@ -150,78 +147,8 @@
  *  integrated in user software.
 **********************************************************************************/
 #define RTOS_6G2_CAPTURE_PROFILE    {{RTOS_6G2_CAPTURE_PROFILE}}
+#define RTOS_6G2_CAPTURE_BUF_SIZE   {{RTOS_6G2_CAPTURE_BUF_SIZE}}U
 
-// ================================================================================
-// PLEASE NOTE: 
-// Runtime task profiling data logging array is only available in debugging mode
-#if (RTOS_6G2_CAPTURE_PROFILE == true)
-  #if __DEBUG
-    #define TASK_PROFILE_ARR_SIZE   255U
-    extern int ptrTaskProfileArray;
-    extern int arrTaskProfile[TASK_PROFILE_ARR_SIZE];
-    extern int arrTaskTime[TASK_PROFILE_ARR_SIZE];
-    extern int arrCpuLoad[TASK_PROFILE_ARR_SIZE];
-  #endif
-#endif
-// ================================================================================
-
-
-/**
- * @addtogroup rtos-settings
- * @{
- * 
- * @details
- *  This section includes the global task execution scheduler peripheral assignments.
- *  The main task scheduler time base requires a timer interrupt to separate high-priority
- *  from low-priority task execution. The high priority task timer interrupt is configured here.
- */
-    
-#if (1U == RTOS_6G2_EXECUTION_TIMER)
-    
-    #define _OsTimerInterrupt       _T1Interrupt ///< Interrupt service routine label 
-    #define _OSTIMER_IP             _T1IP        ///< Interrupt priority register
-    #define _OSTIMER_IE             _T1IE        ///< Interrupt enable bit
-    #define _OSTIMER_IF             _T1IF        ///< Interrupt flag bit
-    #define _OSTIMER_PER            PR1          ///< Timer period register
-    #define _OSTIMER_TMRCAP         TMR1         ///< Timer period counter register
-    
-#elif (2U == RTOS_6G2_EXECUTION_TIMER)
-    
-    #define _OsTimerInterrupt       _T2Interrupt ///< Interrupt service routine label 
-    #define _OSTIMER_IP             _T2IP        ///< Interrupt priority register
-    #define _OSTIMER_IE             _T2IE        ///< Interrupt enable bit
-    #define _OSTIMER_IF             _T2IF        ///< Interrupt flag bit
-    #define _OSTIMER_PER            PR2          ///< Timer period register
-    #define _OSTIMER_TMRCAP         TMR2         ///< Timer period counter register
-
-#elif (3U == RTOS_6G2_EXECUTION_TIMER)
-    
-    #define _OsTimerInterrupt       _T3Interrupt ///< Interrupt service routine label 
-    #define _OSTIMER_IP             _T3IP        ///< Interrupt priority register
-    #define _OSTIMER_IE             _T3IE        ///< Interrupt enable bit
-    #define _OSTIMER_IF             _T3IF        ///< Interrupt flag bit
-    #define _OSTIMER_PER            PR3          ///< Timer period register
-    #define _OSTIMER_TMRCAP         TMR3         ///< Timer period counter register
-
-#else
-    #error-message: selected timer instance not available for RTOS task scheduling
-#endif
-    
-#define _OSTICK_MILLISECOND    (int)(1.0 / RTOS_6G2_EXECUTION_PERIOD)
-    
-/** @} */ // end of group rtos-settings ~~~~~~~~~~
-
-/**
- * @ingroup rtos-macros
- * @brief   Global task execution scheduler conversion macros
- * 
- * @details
- *  Conversion macros are used to convert user settings defined in physical quantities into 
- *  binary (integer) numbers, which will be written to registers and variables and/or used 
- *  in calculations throughout the firmware.
- */
-
-#define RTOS_6G2_EXEC_PER (uint32_t)(((CPU_FREQUENCY / 2.0) * RTOS_6G2_EXECUTION_PERIOD)-1) ///< Operating System Timer execution period
 
 #endif	/* End of OPERATING_SYSTEM_API_HEADER_H */
 

@@ -1,5 +1,5 @@
 /*
- * @file    rtos.c
+ * @file    r6g2_rtos.c
  * @brief   Real time operating system core engine interface layer
  * @author  M91406
  * @date    05/27/2021

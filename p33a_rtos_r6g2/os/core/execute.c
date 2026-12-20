@@ -9,7 +9,7 @@
 #include <xc_tdal.h> // include target device abstraction layer
 #include <dsp.h> // include DSP data types header files
 
-#include "os.h" // include operating system user configuration header file
+#include "./execute.h" // include operating system execution header file
 #include "./taskmgr.h" // include private data type defiitions
 #include "./taskerrors.h" // include task exception handler header file
 #include "./inlines.h" // include RTOS execution inline functions header file
@@ -114,12 +114,12 @@ static volatile uint_t LowPriorityTickCount = 0;
 #if (RTOS_6G2_CAPTURE_PROFILE == true)
   #if __DEBUG
     int ptrTaskProfileArray = 0;
-    int arrTaskProfile[TASK_PROFILE_ARR_SIZE];
+    int arrTaskProfile[RTOS_6G2_CAPTURE_BUF_SIZE];
     #if (RTOS_6G2_CAPTURE_STATISTICS == true)
-    int arrTaskTime[TASK_PROFILE_ARR_SIZE];
+    int arrTaskTime[RTOS_6G2_CAPTURE_BUF_SIZE];
     #endif
     #if (RTOS_6G2_CAPTURE_CPU_LOAD == true)
-    int arrCpuLoad[TASK_PROFILE_ARR_SIZE];
+    int arrCpuLoad[RTOS_6G2_CAPTURE_BUF_SIZE];
     #endif
   #endif
 #endif
@@ -161,12 +161,12 @@ int rtos_Execute(void)
         uint32_t timeout = 0;       // Clear timeout counter
 
         // wait while low-priority wait semaphore is set or a 'go' timeout occurs
-        while ((LowPriorityWait == true) && (timeout++ < RTOS_6G2_EXEC_PER_TIMEOUT));   // Wait until semaphore is cleared
+        while ((LowPriorityWait == true) && (timeout++ < RTOS_6G2_HPQ_TIMEOUT));   // Wait until semaphore is cleared
 
         // Check for high-priority task queue timeout events
         // => Throw task scheduler exception if high-priority task stopped responding
         #if (RTOS_6G2_QUEUE_EXCEPTION_ENABLE == true)
-        if (timeout >= RTOS_6G2_EXEC_PER_TIMEOUT) 
+        if (timeout >= RTOS_6G2_HPQ_TIMEOUT) 
         { DefaultTaskException(OS_TASKEX_HIGH_PRIORITY_TIMEOUT, NULL); }
         #endif
         
@@ -401,7 +401,7 @@ void __attribute__((__interrupt__, no_auto_psv)) _OsTimerInterrupt(void)
     // Check for low-priority task queue timeout events
     // => Throw task scheduler exception if low priority task stopped responding
     #if (RTOS_6G2_QUEUE_EXCEPTION_ENABLE == true)
-    if (taskManager.Timebase.Counter > RTOS_6G2_EXEC_LPQ_TIMEOUT) 
+    if (taskManager.Timebase.Counter > RTOS_6G2_LPQ_TIMEOUT) 
     { DefaultTaskException(OS_TASKEX_LOW_PRIORITY_TIMEOUT, NULL); }
     #endif
     
@@ -561,7 +561,7 @@ static int rtos_Queue_Execute(TASK_QUEUE_TYPE_t type, TASK_QUEUE_EXECUTE_OPTION_
                         arrCpuLoad[ptrTaskProfileArray] = taskManager.CpuLoad.CpuLoad;
                         #endif
 
-                        if (ptrTaskProfileArray++ >= TASK_PROFILE_ARR_SIZE) 
+                        if (++ptrTaskProfileArray >= RTOS_6G2_CAPTURE_BUF_SIZE) 
                         {
                             Nop(); // In debug mode, place break point here
                             Nop();

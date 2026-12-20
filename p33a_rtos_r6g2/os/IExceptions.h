@@ -33,9 +33,9 @@
 
 #include <stdbool.h> // include standard boolean types header file
 
-#include "core/traps.h" // include exception handler header file
-#include "core/interrupts.h" // include default interrupt event data object header file
-#include "core/taskerrors.h" // include task exceptions event data object header file
+#include "./core/traps.h" // include exception handler header file
+#include "./core/interrupts.h" // include default interrupt event data object header file
+#include "./core/taskerrors.h" // include task exceptions event data object header file
 
 /*********************************************************************************
  * @ingroup os-layer-exc-properties-public-variables
@@ -49,7 +49,7 @@
  *  information after the CPU went through a soft reset.
  *
  **********************************************************************************/
-extern __attribute__((__persistent__)) CPU_EXCEPTION_t CpuExceptionLog; 
+extern volatile __attribute__((__persistent__)) CPU_EXCEPTION_t CpuExceptionLog; 
 
 /*********************************************************************************
  * @ingroup os-layer-exc-properties-public-variables
@@ -63,7 +63,7 @@ extern __attribute__((__persistent__)) CPU_EXCEPTION_t CpuExceptionLog;
  *  information after the CPU went through a soft reset.
  *
  **********************************************************************************/
-extern __attribute__((__persistent__)) IRQ_EXCEPTION_t IrqExceptionLog;
+extern volatile __attribute__((__persistent__)) IRQ_EXCEPTION_t IrqExceptionLog;
 
 /*********************************************************************************
  * @ingroup os-layer-exc-properties-public-variables
@@ -77,7 +77,7 @@ extern __attribute__((__persistent__)) IRQ_EXCEPTION_t IrqExceptionLog;
  *  information after the CPU went through a soft reset.
  *
  **********************************************************************************/
-extern __attribute__((__persistent__)) TASK_EXCEPTION_t TaskExceptionLog;
+extern volatile __attribute__((__persistent__)) TASK_EXCEPTION_t TaskExceptionLog;
 
 
 // =================================================================================================

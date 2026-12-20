@@ -47,9 +47,9 @@
  ***********************************************************************************/
 enum APPTASK_CLASS_e {
     
-    APP_CLASS_NONE          = 0x0000U,  ///<  Task execution priority is level #0 (no priority assignment)
-    APP_CLASS_LOW_PRIORITY  = 0x0001U,  ///<  Task execution priority is level #1 (low priority)
-	APP_CLASS_HIGH_PRIORITY = 0x0002U   ///<  Task execution priority is level #2 (high priority)
+    TASK_PRIORITY_NONE = 0x0000U,  ///<  Task execution priority is level #0 (no priority assignment)
+    TASK_PRIORITY_LOW  = 0x0001U,  ///<  Task execution priority is level #1 (low priority)
+	TASK_PRIORITY_HIGH = 0x0002U   ///<  Task execution priority is level #2 (high priority)
        
 };  ///< Application task classifications enumeration
 typedef enum APPTASK_CLASS_e APPTASK_CLASS_t;  ///< Application task classifications enumeration data type
