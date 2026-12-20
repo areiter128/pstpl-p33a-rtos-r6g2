@@ -1,5 +1,5 @@
 /*
- * @file    exceptions.c
+ * @file    traps.c
  * @brief   Real time operating system low-level exception handlers
  * @author  M91406
  * @date    01/12/2022

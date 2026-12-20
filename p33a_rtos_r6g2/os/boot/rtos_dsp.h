@@ -21,6 +21,7 @@
 
 /***************************************************************************** 
  * @file    rtos_dsp.h
+ * @brief   Default DSP engine initialization of the operating system boot sequence
  * @author  c14029
  * @date    March 8, 2019
  * ***************************************************************************/

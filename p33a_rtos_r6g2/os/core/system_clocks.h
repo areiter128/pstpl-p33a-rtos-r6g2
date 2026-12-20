@@ -1,8 +1,9 @@
 /* 
- * File:   system_clocks.h
- * Author: M91406
+ * @file    system_clocks.h
+ * @brief   Operating system system clock settings (external clock frequency, clock tree update)
+ * @author  M91406
  *
- * Created on February 7, 2026, 3:48 AM
+ * @date    February 7, 2026, 3:48 AM
  */
 
 #ifndef SYSTEM_CLOCKS_H

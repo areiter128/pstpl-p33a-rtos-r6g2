@@ -21,6 +21,7 @@
 
 /***************************************************************************** 
  * @file    rtos_dma.h
+ * @brief   Default DMA controller initialization of the operating system boot sequence
  * @author  c14029
  * @date    March 8, 2019
  * ***************************************************************************/

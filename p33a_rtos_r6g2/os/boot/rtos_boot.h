@@ -1,5 +1,5 @@
 /*
- * @file    boot.c
+ * @file    rtos_boot.h
  * @brief   Target device boot routines
  * @author  M91406
  * @date    06/18/2021

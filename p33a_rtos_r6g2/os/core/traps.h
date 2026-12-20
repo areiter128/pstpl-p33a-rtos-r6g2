@@ -19,7 +19,7 @@
  * TERMS. 
  */
 /*
- * @file    exceptions.h
+ * @file    traps.h
  * @author  M91406
  * @brief   Exception handler header file
  * @date    01/12/2022

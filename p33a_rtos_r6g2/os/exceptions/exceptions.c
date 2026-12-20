@@ -1,5 +1,6 @@
 /*
  * @file    exceptions.c
+ * @brief   Persistent exception logs and default (weak) CPU, interrupt and task exception handlers
  * @author  M91406
  * @date    June 29, 2023, 10:14 AM
  */
