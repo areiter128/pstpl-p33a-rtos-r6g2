@@ -9,7 +9,7 @@
 #include <xc_tdal.h> // include target device abstraction layer
 #include <dsp.h> // include DSP data types header files
 
-#include "config/os.h" // include operating system user configuration header file
+#include "os.h" // include operating system user configuration header file
 #include "./taskmgr.h" // include private data type defiitions
 #include "./taskerrors.h" // include task exception handler header file
 #include "./inlines.h" // include RTOS execution inline functions header file

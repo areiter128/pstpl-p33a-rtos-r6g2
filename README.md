@@ -89,12 +89,16 @@ The directories are expected to be found on the same directory hierarchy level:
   - **config** project-specific firmware configuration
   - **os** exclusive location of the RTOS 6G2 operating system source files
 
-To prevent conflicts with include file paths, it is recommended to add the following relative paths to the Common Include Dirs list in the MPLAB&reg; XC16 project configuration:
+When the RTOS is added to a project by MPLAB&reg; PowerSmart&trade; Nexus, the locations of the RTOS files and of
+the generated configuration header file **os.h** are selected by the user. PowerSmart adds both directories and the
+directory of the Target Device Abstraction Layer (TDAL) to the **Common Include Dirs** of the project. The RTOS sources
+therefore include these files by name only (`#include "os.h"`, `#include <xc_tdal.h>`).
 
-- **sources:** common source files directory
-- **sources/common:** common project files shared across firmware components
-- **sources/common/p33c_tdal:** device abstraction layer libraries
-- **sources/config:** project-specific firmware configuration
+When the RTOS is added manually, add the following directories to the **Common Include Dirs** list of the project:
+
+- the directory of the RTOS files
+- the directory of **os.h** (generated from **config/os.h.tpl** of the package)
+- the directory of the Target Device Abstraction Layer (TDAL)
 
 The following image shows the common include directory list of the X IDE project:
 
