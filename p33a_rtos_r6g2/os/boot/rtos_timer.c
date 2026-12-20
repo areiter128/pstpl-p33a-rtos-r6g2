@@ -9,7 +9,7 @@
 #include <xc_tdal.h> // include target device abstraction layer
 #include <math.h> // include standard math library header file
 
-#include "config/os.h" // include RTOS configuration header file
+#include "os.h" // include RTOS configuration header file
 #include "../core/execute.h" // include RTOS execution engine header file
 
 /***********************************************************************************

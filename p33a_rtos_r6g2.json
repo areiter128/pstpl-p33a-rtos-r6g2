@@ -1,59 +1,36 @@
 {
-  "package-schema": 1,
+  "package-schema": 2,
   "name": "p33a_rtos_r6g2",
   "category": "rtos",
   "label": "dsPIC33A RTOS R6G2",
-  "version": "2.0.80",
-  "min-app-version": "2.0.0",
-  "family": "dsPIC33A",
-  "subfamilies": [ "dsPIC33AK", "dsPIC33AH" ],
+  "version": "2.0.81",
   "description": "Real-time operating system for dsPIC33A Digital Signal Controllers. Provides task management, boot sequence initialization, exception handling, and system clock configuration.",
   "author": "M91406",
   "copyright": "Microchip Technology Inc.",
   "license": "Microchip proprietary (use exclusively with Microchip products)",
-  "root-directory": "p33a_rtos_r6g2/os",
-  "include-paths": [ "." ],
   "repository": "https://github.com/areiter128/pstpl-p33a-rtos-r6g2",
-  "compiler-requirements": { "toolchain": "XC-DSC", "minimum-version": "3.30" },
-  "files": [
-    { "path": "rtos.c" },
-    { "path": "IRtos6G2.h" },
-    { "path": "IAppTask.h" },
-    { "path": "IExceptions.h" },
-    { "path": "boot/rtos_boot.h" },
-    { "path": "boot/rtos_dma.c" },
-    { "path": "boot/rtos_dma.h" },
-    { "path": "boot/rtos_dsp.c" },
-    { "path": "boot/rtos_dsp.h" },
-    { "path": "boot/rtos_fosc.c" },
-    { "path": "boot/rtos_fosc.h" },
-    { "path": "boot/rtos_gpio.c" },
-    { "path": "boot/rtos_gpio.h" },
-    { "path": "boot/rtos_pmd.c" },
-    { "path": "boot/rtos_pmd.h" },
-    { "path": "boot/rtos_timer.c" },
-    { "path": "boot/rtos_timer.h" },
-    { "path": "core/apptask.h" },
-    { "path": "core/execute.c" },
-    { "path": "core/execute.h" },
-    { "path": "core/inlines.h" },
-    { "path": "core/interrupts.c" },
-    { "path": "core/interrupts.h" },
-    { "path": "core/system_clocks.c" },
-    { "path": "core/system_clocks.h" },
-    { "path": "core/taskerrors.c" },
-    { "path": "core/taskerrors.h" },
-    { "path": "core/taskmgr.h" },
-    { "path": "core/traps.c" },
-    { "path": "core/traps.h" },
-    { "path": "exceptions/exceptions.c" },
-    { "path": "exceptions/exceptions.h" }
+  "repository-ignore": [ ".mchp-private/", "mchp_private/", "mchp-private/", "_dox/", ".dox/", "images/", ".github/", ".gitignore", "README.md" ],
+  "targets": {
+    "family": "dsPIC33A",
+    "devices": [ "dsPIC33AK*MC1??", "dsPIC33AK*MC2??", "dsPIC33AK*MC5??", "dsPIC33AK*MPS2??", "dsPIC33AK*MPS5??" ]
+  },
+  "requirements": {
+    "app": ">=2.0.0",
+    "toolchain": { "name": "XC-DSC", "version": ">=3.30" }
+  },
+  "dependencies": [
+    { "category": "tdal", "version": "^2.0.0" }
   ],
+  "library": {
+    "directory": "p33a_rtos_r6g2/os",
+    "logical-folder": "PowerSmart/RTOS",
+    "include-paths": [ "." ]
+  },
   "config-files": [
     {
       "name": "os_config",
       "label": "RTOS Configuration Header for dsPIC33A",
-      "description": "User-configurable RTOS parameters. This file is generated from a template with the values specified below.",
+      "description": "User-configurable RTOS parameters. The file is generated from a template with the values specified below into the user-defined configuration directory, which is added to the include directories.",
       "template": "p33a_rtos_r6g2/config/os.h.tpl",
       "default-output-path": "os.h",
       "parameters": [
@@ -69,7 +46,7 @@
         },
         {
           "name": "_OSTIMER_ALTWREG_ENABLE",
-          "label": "Alternate Working Register",
+          "label": "Use Alternate Working Registers for Scheduler Timer Interrupt",
           "description": "If true, selects a free alternate working register set for fast context switching.",
           "type": "boolean",
           "c-type": "",

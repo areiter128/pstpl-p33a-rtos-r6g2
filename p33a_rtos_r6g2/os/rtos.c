@@ -8,7 +8,6 @@
 
 #include <stdint.h> // include standard integer data types
 
-#include "config/mcal.h" // include common microcontroller abstraction header file
 #include "./boot/rtos_boot.h" // include common boot modules header file
 #include "./IExceptions.h" // include exception handler interface header file
 

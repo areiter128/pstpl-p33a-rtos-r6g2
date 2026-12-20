@@ -33,7 +33,7 @@
 #include <xc_tdal.h> // include target device abstraction layer
 
 // OPERATING SYSTEM HEADER FILES
-#include "os/IRtos6G2.h" // include RTOS 6G2 header file
+#include "IRtos6G2.h" // include RTOS 6G2 header file
 
 /**************************************************************************************************
  * @ingroup rtos-settings
