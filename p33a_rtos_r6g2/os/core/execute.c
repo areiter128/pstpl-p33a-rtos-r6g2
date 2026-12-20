@@ -504,10 +504,6 @@ static int rtos_Queue_Execute(TASK_QUEUE_TYPE_t type, TASK_QUEUE_EXECUTE_OPTION_
                 uint32_t _tloops = taskManager.Timebase.Counter;
                 #endif
 
-            Nop();
-            Nop();
-            Nop();
-                
                 // Set up application task counter for next execution
                 AppTaskQueue[i]->Properties.TimeBase.Counter += AppTaskQueue[i]->Properties.TimeBase.Period;
 

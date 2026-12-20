@@ -34,7 +34,7 @@
  *  Please refer to the device data sheet for details.
  *
  **********************************************************************************/
-uint16_t osPmd_Initialize(void) {
+int osPmd_Initialize(void) {
     
     int retval=1;
     

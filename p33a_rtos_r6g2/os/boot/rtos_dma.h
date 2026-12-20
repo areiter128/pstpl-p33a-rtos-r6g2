@@ -34,7 +34,7 @@
 /* ***********************************************************************************************
  * PROTOTYPES
  * ***********************************************************************************************/
-extern uint16_t osDma_Initialize(void); 
+extern int osDma_Initialize(void); 
 
 #endif	/* SYSTEM_INITIALIZE_MCAL_DMA_INITIALIZATION_H */
 

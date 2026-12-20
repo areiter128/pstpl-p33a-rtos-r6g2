@@ -13,12 +13,12 @@
 #include <stdbool.h> // include standard boolean data types
 
 /* LIST DEFAULT SYSTEM COMPONENT INITIALIZATION MODULES */
-extern uint16_t osDsp_Initialize(void); 
-extern uint16_t osFosc_Initialize(void);
-extern uint16_t osGpio_Initialize(void);
-extern uint16_t osPmd_Initialize(void);
-extern uint16_t osTimer_Initialize (void);
-extern uint16_t osTimer_Enable (bool interruptEnable, uint8_t interruptPriority);
+extern int osDsp_Initialize(void); 
+extern int osFosc_Initialize(void);
+extern int osGpio_Initialize(void);
+extern int osPmd_Initialize(void);
+extern int osTimer_Initialize (void);
+extern int osTimer_Enable (bool interruptEnable, uint8_t interruptPriority);
 
 #endif /* OS_EXECUTION_INTERFACE_HEADER_H */
 

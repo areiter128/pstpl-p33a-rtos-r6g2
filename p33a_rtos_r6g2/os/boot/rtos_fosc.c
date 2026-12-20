@@ -20,7 +20,7 @@
  * of 100 MHz instruction cycle.
  * 
  **********************************************************************************/
-uint32_t osFosc_Initialize(void) 
+int osFosc_Initialize(void) 
 {
     int retval=1U;
     

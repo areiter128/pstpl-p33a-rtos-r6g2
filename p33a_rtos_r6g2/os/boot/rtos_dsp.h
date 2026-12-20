@@ -34,7 +34,7 @@
 /* ***********************************************************************************************
  * PROTOTYPES
  * ***********************************************************************************************/
-extern uint16_t osDsp_Initialize(void); 
+extern int osDsp_Initialize(void); 
 
 #endif	/* SYSTEM_INITIALIZE_MCAL_DSP_INITIALIZATION_H */
 

@@ -35,7 +35,7 @@
 #include <stdint.h> // include standard integer types header file
 #include <stdbool.h> // include standard boolean types header file
 
-extern uint32_t osFosc_Initialize(void) ;
+extern int osFosc_Initialize(void);
     
 #endif	/* SYSTEM_INITIALIZE_FRC_OSCILLATOR_H */
 

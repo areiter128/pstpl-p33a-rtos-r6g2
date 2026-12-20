@@ -35,7 +35,7 @@
 #include <stdint.h> // include standard integer data types
 #include <stdbool.h> // include standard boolean data types
 
-extern uint16_t osPmd_Initialize(void);
+extern int osPmd_Initialize(void);
 
 #endif	/* SYSTEM_INITIALIZE_PMD_H */
 
