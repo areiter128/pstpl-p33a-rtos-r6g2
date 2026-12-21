@@ -188,9 +188,9 @@ typedef struct APPTASK_EVENTS_s APPTASK_EVENTS_t; ///<  Function pointer to user
  **********************************************************************************/
 struct APPTASK_EXECUTION_s {
     
-	int_t Counter;  ///< Execution period counter (read only; signed: tasks overdue have negative values)
-	int_t Period;   ///< Task execution period defined in multiples of OS task execution base clock ticks (e.g. 100us)
-	int_t Offset;   ///< Task execution period offset defined in multiples of OS task execution base clock ticks (e.g. 100us)
+	uint_t Counter; ///< Execution period counter (read only)
+	uint_t Period;  ///< Task execution period defined in multiples of OS task execution base clock ticks (e.g. 100us)
+	uint_t Offset;  ///< Task execution period offset defined in multiples of OS task execution base clock ticks (e.g. 100us)
         
 }; ///<  Task Scheulder Timebase Buffers
 typedef struct APPTASK_EXECUTION_s APPTASK_EXECUTION_t; ///< Task Scheulder Timebase Buffer data type

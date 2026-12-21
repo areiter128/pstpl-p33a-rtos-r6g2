@@ -468,7 +468,7 @@ static int rtos_Queue_Execute(TASK_QUEUE_TYPE_t type, TASK_QUEUE_EXECUTE_OPTION_
                 if (AppTaskQueue[i]->Status.Enabled)
                 {
                     if ((int)AppTaskQueue[i]->Properties.Priority == (int)priority)
-                    { _exec = (bool)(AppTaskQueue[i]->Properties.TimeBase.Counter <= 0); }
+                    { _exec = (bool)(AppTaskQueue[i]->Properties.TimeBase.Counter == 0U); }
                     else
                     { _exec = false; } // Clear EXECUTE flag
                 }
@@ -599,7 +599,14 @@ static int rtos_TaskExecCounter_Update(void)
     
     // Decrement all task execution counters
     for (uint32_t i=0; i<AppTaskQueue_Size; i++) 
-    { AppTaskQueue[i]->Properties.TimeBase.Counter -= _tstep; }
+    {
+        // Counters stop at zero: tasks which are due but not executed yet (e.g. low-priority tasks waiting for
+        // the low-priority queue) stay due instead of wrapping around to the maximum counter value
+        if (AppTaskQueue[i]->Properties.TimeBase.Counter > _tstep)
+        { AppTaskQueue[i]->Properties.TimeBase.Counter -= _tstep; }
+        else
+        { AppTaskQueue[i]->Properties.TimeBase.Counter = 0; }
+    }
 
     // Reset common time base counter
     taskManager.Timebase.Counter = 0;   // Clear the task scheduler tick counter
