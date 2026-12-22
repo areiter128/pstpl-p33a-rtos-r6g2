@@ -3,7 +3,7 @@
   "name": "p33a_rtos_r6g2",
   "category": "rtos",
   "label": "dsPIC33A RTOS R6G2",
-  "version": "2.0.85",
+  "version": "2.0.86",
   "description": "Real-time operating system for dsPIC33A Digital Signal Controllers. Provides task management, boot sequence initialization, exception handling, and system clock configuration.",
   "author": "M91406",
   "copyright": "Microchip Technology Inc.",
@@ -26,6 +26,7 @@
     "logical-folder": "PowerSmart/RTOS",
     "include-paths": [ "." ]
   },
+  "ui": { "directory": "ui", "info": "p33a_rtos_r6g2.md" },
   "config-files": [
     {
       "name": "os_config",
