@@ -3,7 +3,7 @@
   "name": "p33a_rtos_r6g2",
   "category": "rtos",
   "label": "dsPIC33A RTOS R6G2",
-  "version": "2.0.86",
+  "version": "2.0.87",
   "description": "Real-time operating system for dsPIC33A Digital Signal Controllers. Provides task management, boot sequence initialization, exception handling, and system clock configuration.",
   "author": "M91406",
   "copyright": "Microchip Technology Inc.",
@@ -133,5 +133,55 @@
         }
       ]
     }
-  ]
+  ],
+  "task-list": {
+    "label": "Application Tasks",
+    "description": "The tasks of the application in the order of the task queue, which is the order of their Initialize and Start calls. The task configuration (apps.h, apps.c) is generated from the list into the configuration directory.",
+    "name-prefix": "app",
+    "object-type": "IApplicationTask_t",
+    "queue": "AppTaskQueue",
+    "signature": { "return": "int", "parameters": "void", "null": "NULL", "reference": "&{{FUNCTION}}" },
+    "functions": [
+      { "name": "INITIALIZE", "label": "Initialize", "member": ".Functions.Initialize", "match": [ "Initialize", "Init" ],
+        "description": "Called once for all tasks after the boot sequence, in the order of the task queue." },
+      { "name": "START", "label": "Start", "member": ".Functions.Start", "match": [ "Start" ],
+        "description": "Called once for the tasks enabled at start, after all Initialize functions." },
+      { "name": "EXECUTE", "label": "Execute", "member": ".Functions.Execute", "match": [ "Execute", "Exec", "Run", "Task" ],
+        "description": "Called periodically by the scheduler (period and offset) while the task is enabled. Passive tasks, which other tasks call directly, have none." },
+      { "name": "STOP", "label": "Stop", "member": ".Functions.Stop", "match": [ "Stop" ],
+        "description": "Called before the RTOS initiates a CPU reset; other tasks can stop the task with it." },
+      { "name": "DISPOSE", "label": "Dispose", "member": ".Functions.Dispose", "match": [ "Dispose", "Deinitialize", "DeInit", "Deinit" ],
+        "description": "Frees the resources of the task." },
+      { "name": "EXCEPTION", "label": "Exception", "member": ".Events.Exception", "match": [ "Exception", "ExceptionHandler", "Error" ], "stub": false,
+        "description": "Called instead of the default exception handling of the RTOS when a function of the task returns 0 (failure)." }
+    ],
+    "fields": [
+      { "name": "PRIORITY", "label": "Priority", "type": "choice", "default": "TASK_PRIORITY_LOW", "column": true, "member": ".Properties.Priority",
+        "description": "Low-priority tasks are executed in the main loop, high-priority tasks in the interrupt service routine of the scheduler timer.",
+        "choices": [
+          { "value": "TASK_PRIORITY_LOW", "label": "Low", "description": "main loop" },
+          { "value": "TASK_PRIORITY_HIGH", "label": "High", "description": "scheduler interrupt" }
+        ] },
+      { "name": "PERIOD", "label": "Period", "type": "time", "default": "10.0e-3", "tick": "RTOS_6G2_EXECUTION_PERIOD", "column": true,
+        "member": ".Properties.TimeBase.Period", "macro": "TASK_PERIOD_{{SYMBOL}}",
+        "description": "Execution period of the Execute function (e.g. 50 ms, 100 us or 2 ticks), a multiple of the scheduler period." },
+      { "name": "OFFSET", "label": "Offset", "type": "time", "default": "0.0", "tick": "RTOS_6G2_EXECUTION_PERIOD", "column": true,
+        "member": ".Properties.TimeBase.Offset", "macro": "TASK_OFFSET_{{SYMBOL}}",
+        "description": "Delay of the first execution, which distributes the load of tasks with the same period." },
+      { "name": "ENABLED", "label": "Enabled at start", "type": "boolean", "default": "true", "member": ".Status.Enabled",
+        "description": "Starts and executes the task right after startup; otherwise, another task enables it (e.g. appTest.Status.Enabled = true)." }
+    ],
+    "files": [
+      { "template": "p33a_rtos_r6g2/config/apps.h.tpl", "file-name": "apps.h" },
+      { "template": "p33a_rtos_r6g2/config/apps.c.tpl", "file-name": "apps.c" }
+    ],
+    "wrappers": { "template": "p33a_rtos_r6g2/config/task_wrappers.c.tpl", "file-name": "{{NAME}}_wrappers.c", "function-name": "{{NAME}}_{{FUNCTION}}_Wrapper" },
+    "module": {
+      "files": [
+        { "template": "p33a_rtos_r6g2/config/task_module.h.tpl", "file-name": "app_{{MODULE}}.h" },
+        { "template": "p33a_rtos_r6g2/config/task_module.c.tpl", "file-name": "app_{{MODULE}}.c" }
+      ],
+      "function-name": "{{NAME}}_{{FUNCTION}}"
+    }
+  }
 }
